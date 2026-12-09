@@ -1,0 +1,15 @@
+/* Le dégradé est "découpé" dans le texte, puis on le fait glisser */
+.shinytext {
+    background: linear-gradient(120deg, var(--accent) 40%, var(--cyan) 50%, var(--accent) 60%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    animation: shinytext__shine 4s linear infinite;
+}
+
+@keyframes shinytext__shine {
+    from { background-position: 100% 0; }
+    to   { background-position: -100% 0; }
+}

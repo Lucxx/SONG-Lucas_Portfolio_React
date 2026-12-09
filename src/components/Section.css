@@ -1,0 +1,49 @@
+/* Les labels de section sont numérotés automatiquement : 01 / Présentation */
+main {
+    counter-reset: section;
+}
+
+.section {
+    padding: 90px var(--pad) 40px;
+}
+
+.section__label {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+}
+
+.section__label::before {
+    counter-increment: section;
+    content: counter(section, decimal-leading-zero) " / ";
+    color: var(--accent);
+}
+
+.section__title {
+    position: relative;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    padding-bottom: 20px;
+    margin-bottom: 2.6rem;
+}
+
+/* Trait sous le titre, avec un petit astre au début */
+.section__title::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(100%, 460px);
+    height: 7px;
+    background:
+        radial-gradient(circle at 3px 50%, var(--accent) 0 3px, transparent 3.5px),
+        linear-gradient(90deg, var(--rule), transparent) 0 50% / 100% 1px no-repeat;
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 70px var(--pad) 30px;
+    }
+}

@@ -1,0 +1,112 @@
+.projects__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    counter-reset: project;
+}
+
+.projects__card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.projects__card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--glow);
+}
+
+/* Numéro automatique : P — 01, P — 02... */
+.projects__card::before {
+    counter-increment: project;
+    content: "P — " counter(project, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.projects__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    margin: 4px 0 22px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.projects__status {
+    align-self: flex-start;
+    font-size: 0.85rem;
+    color: var(--accent);
+    padding: 2px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.projects__title {
+    font-size: 1.45rem;
+    margin-bottom: 12px;
+}
+
+.projects__description {
+    flex-grow: 1;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.projects__features {
+    list-style: none;
+    margin-bottom: 26px;
+}
+
+.projects__features li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 8px;
+    font-size: 0.88rem;
+}
+
+/* Puces en forme de petites étoiles */
+.projects__features li::before {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.projects__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.projects__tag {
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding: 3px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+    .projects__grid {
+        grid-template-columns: 1fr;
+    }
+}

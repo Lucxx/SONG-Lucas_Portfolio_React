@@ -1,0 +1,257 @@
+.veilles__intro {
+    max-width: 70ch;
+    margin: -0.6rem 0 2.2rem;
+    color: var(--muted);
+}
+
+.veilles__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    counter-reset: veille;
+}
+
+/* ---------- Cartes ---------- */
+.veilles__card {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.veilles__card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px var(--glow);
+}
+
+/* Numéro automatique : V — 01, V — 02 */
+.veilles__card::before {
+    counter-increment: veille;
+    content: "V — " counter(veille, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.veilles__status {
+    align-self: flex-start;
+    font-size: 0.85rem;
+    color: var(--accent);
+    padding: 2px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.veilles__title {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+}
+
+.veilles__question {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
+
+.veilles__subtitle {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.veilles__sources {
+    list-style: none;
+    flex-grow: 1;
+    margin-bottom: 22px;
+}
+
+.veilles__sources li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.88rem;
+}
+
+.veilles__sources span {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.veilles__sources a,
+.veilles__source-list a {
+    color: var(--ink);
+    text-underline-offset: 4px;
+    text-decoration-color: var(--rule);
+}
+
+.veilles__sources a:hover,
+.veilles__source-list a:hover {
+    color: var(--accent);
+}
+
+.veilles__open {
+    align-self: flex-start;
+}
+
+/* ---------- Fenêtre de détail ---------- */
+/* Le contenu défile à l'intérieur de la fenêtre */
+.veilles__detail {
+    flex: 1;
+    min-height: 0;
+    padding: 28px 32px 34px;
+    overflow-y: auto;
+}
+
+.veilles__detail-title {
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    margin-bottom: 8px;
+}
+
+.veilles__heading {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 26px 0 12px;
+}
+
+.veilles__stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.veilles__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    background: var(--panel-solid);
+}
+
+.veilles__stat strong {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 2.1rem;
+    line-height: 1;
+    color: var(--accent);
+}
+
+.veilles__stat span {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+.veilles__stat em {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+}
+
+.veilles__points,
+.veilles__source-list {
+    list-style: none;
+}
+
+.veilles__points li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: var(--muted);
+}
+
+.veilles__points strong {
+    color: var(--ink);
+}
+
+.veilles__points li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.veilles__conclusion {
+    margin-top: 24px;
+    padding: 4px 22px 18px;
+    border-left: 2px solid var(--accent);
+    background: var(--panel);
+    border-radius: 0 14px 14px 0;
+    font-size: 0.95rem;
+}
+
+.veilles__note {
+    margin-top: 10px;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.veilles__source-list li {
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    color: var(--muted);
+}
+
+.veilles__type {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 1px 10px;
+    font-size: 0.72rem;
+    color: var(--cyan);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+}
+
+@media (max-width: 1024px) {
+    .veilles__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .veilles__detail {
+        padding: 22px 18px 28px;
+    }
+
+    .veilles__sources li {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .veilles__stats {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,56 @@
+.contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+}
+
+.contact__info p {
+    padding: 16px 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.contact__info p:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.contact__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.contact__input {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact__input::placeholder {
+    color: var(--muted);
+}
+
+.contact__input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 18px var(--glow);
+}
+
+.contact__button {
+    align-self: flex-start;
+    margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+    .contact__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}

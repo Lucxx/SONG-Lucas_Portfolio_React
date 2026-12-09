@@ -1,0 +1,26 @@
+.skills__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skills__item {
+    padding: 10px 24px;
+    font-size: 0.98rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.skills__item::before {
+    content: "✦";
+    color: var(--accent);
+    margin-right: 0.55em;
+}
+
+.skills__item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 18px var(--glow);
+    transform: translateY(-3px);
+}

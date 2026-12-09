@@ -1,0 +1,19 @@
+.spotlightcard {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Le halo, invisible tant que la souris n'est pas sur la carte */
+.spotlightcard::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 260px at var(--x) var(--y), var(--glow), transparent 80%);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.spotlightcard:hover::after {
+    opacity: 1;
+}

@@ -1,0 +1,12 @@
+.pdfviewer__link {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-underline-offset: 5px;
+}
+
+.pdfviewer__frame {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    background: #fff;
+}

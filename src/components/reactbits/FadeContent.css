@@ -1,0 +1,17 @@
+.fadecontent {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fadecontent__visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fadecontent {
+        opacity: 1;
+        transform: none;
+    }
+}

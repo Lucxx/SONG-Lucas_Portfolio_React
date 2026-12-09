@@ -1,0 +1,219 @@
+/* ==========================================================
+Styles globaux : variables, base, titres, boutons.
+Chaque composant a ensuite son propre fichier CSS.
+========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+    --bg: #070a1f;
+    --nav: rgba(6, 9, 28, 0.88);
+    --ink: #f3f6ff;
+    --muted: #c2cae8;
+    --accent: #ffc56e;
+    --cyan: #6fd3ff;
+    --on-accent: #1a1030;
+    --glow: rgba(255, 197, 110, 0.38);
+
+    --star: rgba(234, 238, 251, 0.85);
+    --star-dim: rgba(234, 238, 251, 0.45);
+    --line: rgba(190, 200, 255, 0.18);
+    --rule: rgba(190, 200, 255, 0.45);
+    --panel: rgba(10, 14, 46, 0.74);
+    --panel-solid: #0e1340;
+    --hatch: rgba(255, 197, 110, 0.32);
+
+    --neb-1: rgba(124, 58, 237, 0.42);
+    --neb-2: rgba(14, 165, 198, 0.30);
+    --neb-3: rgba(219, 39, 119, 0.28);
+    --neb-4: rgba(59, 89, 230, 0.34);
+
+    /* Voile posé sur la photo de fond pour garder le texte lisible */
+    --scrim-a: rgba(4, 6, 24, 0.1);
+    --scrim-b: rgba(4, 6, 24, 0.46);
+    --tshadow: 0 1px 14px rgba(2, 4, 18, 0.9), 0 0 3px rgba(2, 4, 18, 0.6);
+
+    --pad: clamp(20px, 5vw, 140px);
+
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;     /* titres */
+    --sans: "Space Grotesk", "Segoe UI", system-ui, sans-serif;          /* texte */
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;  /* petites étiquettes */
+}
+
+:root[data-theme="light"] {
+    --bg: #eef0fa;
+    --nav: rgba(238, 240, 250, 0.9);
+    --ink: #13153f;
+    --muted: #43497c;
+    --accent: #a8431a;
+    --cyan: #0b6f9a;
+    --on-accent: #ffffff;
+    --glow: rgba(168, 67, 26, 0.28);
+
+    --star: rgba(23, 25, 74, 0.5);
+    --star-dim: rgba(23, 25, 74, 0.25);
+    --line: rgba(23, 25, 74, 0.16);
+    --rule: rgba(23, 25, 74, 0.45);
+    --panel: rgba(255, 255, 255, 0.82);
+    --panel-solid: #ffffff;
+    --hatch: rgba(168, 67, 26, 0.22);
+
+    --neb-1: rgba(167, 139, 250, 0.55);
+    --neb-2: rgba(103, 210, 235, 0.45);
+    --neb-3: rgba(249, 168, 212, 0.5);
+    --neb-4: rgba(147, 170, 250, 0.5);
+
+    --scrim-a: rgba(238, 240, 250, 0.84);
+    --scrim-b: rgba(238, 240, 250, 0.92);
+    --tshadow: 0 0 12px rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: clamp(16px, 0.5vw + 9px, 22px);
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink);
+    text-shadow: var(--tshadow);
+    background-color: var(--bg);
+    overflow-x: hidden;
+}
+
+/* Fond : photo du trou noir + nébuleuses en CSS.
+   Il dérive lentement (animation) et bouge au scroll grâce à --p,
+   une valeur entre 0 et 1 mise à jour par le hook useParallax. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(180deg, var(--scrim-a), var(--scrim-b)),
+        url("./assets/img/fond-trou_noir.jpg") center / cover no-repeat,
+        radial-gradient(ellipse 60% 48% at 10% 16%, var(--neb-1), transparent 72%),
+        radial-gradient(ellipse 52% 42% at 90% 30%, var(--neb-2), transparent 72%),
+        radial-gradient(ellipse 58% 46% at 72% 92%, var(--neb-3), transparent 72%),
+        radial-gradient(ellipse 44% 38% at 14% 88%, var(--neb-4), transparent 72%);
+    translate: 0 calc((0.5 - var(--p, 0)) * 16vh);
+    transition: translate 0.4s ease-out;
+    animation: galaxy-drift 70s ease-in-out infinite alternate;
+}
+
+/* Voile par-dessus la photo pour garder le texte lisible */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--scrim-a), var(--scrim-b));
+}
+
+@keyframes galaxy-drift {
+    from { transform: scale(1.05) translate(-1.5%, 0.5%) rotate(0deg); }
+    to   { transform: scale(1.18) translate(1.5%, -1%) rotate(1.2deg); }
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ---------- Titres ---------- */
+h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.1;
+}
+
+h3, h4 {
+    font-family: var(--sans);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+/* ---------- Boutons (utilisés partout) ---------- */
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 0 22px var(--glow);
+}
+
+.btn__primary {
+    text-shadow: none;
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 18px var(--glow);
+}
+
+.btn__primary:hover {
+    box-shadow: 0 0 32px var(--glow);
+}
+
+/* Petit bouton (thème, fermer) */
+.btn__small {
+    padding: 6px 18px;
+    font-family: var(--mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+}
+
+.btn__small:hover {
+    transform: none;
+}
+
+/* ---------- Animations désactivées si l'utilisateur le demande ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    body::before {
+        translate: none;
+    }
+}

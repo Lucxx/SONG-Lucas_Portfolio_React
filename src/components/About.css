@@ -1,0 +1,42 @@
+.about__grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.about__text {
+    max-width: 62ch;
+    margin-bottom: 1.2rem;
+}
+
+.about__info {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+}
+
+.about__info p {
+    padding: 13px 20px;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.about__info p:last-child {
+    border-bottom: none;
+}
+
+.about__info strong {
+    font-weight: 400;
+    color: var(--muted);
+    margin-right: 0.4em;
+}
+
+@media (max-width: 768px) {
+    .about__grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}
